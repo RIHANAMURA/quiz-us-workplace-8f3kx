@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アメリカ職場文化クイズ 上級編 — Office20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1a56a0;
+    --blue-light: #e8f0fb;
+    --blue-mid: #3b7dd8;
+    --green: #2d7a4f;
+    --green-light: #e6f4ec;
+    --red: #b03030;
+    --red-light: #fceaea;
+    --amber: #8a5200;
+    --amber-light: #fff4e0;
+    --gray-50: #f7f8fa;
+    --gray-100: #eef0f3;
+    --gray-200: #dde0e6;
+    --gray-400: #9299a5;
+    --gray-600: #5a6170;
+    --gray-800: #2c3140;
+    --gray-900: #181c26;
+    --font-main: 'DM Sans', 'Noto Sans JP', sans-serif;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+
+  body {
+    font-family: var(--font-main);
+    background: var(--gray-50);
+    color: var(--gray-800);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* Header */
+  .site-header {
+    background: #fff;
+    border-bottom: 1px solid var(--gray-200);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .site-logo { font-size: 18px; font-weight: 700; color: var(--blue); letter-spacing: -0.3px; text-decoration: none; }
+  .site-logo span { color: var(--gray-400); font-weight: 400; font-size: 14px; margin-left: 8px; }
+  .premium-badge {
+    background: var(--blue); color: #fff;
+    font-size: 11px; font-weight: 600;
+    padding: 4px 12px; border-radius: 99px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Layout */
+  .container { max-width: 720px; margin: 0 auto; padding: 32px 20px 60px; }
+
+  /* Intro */
+  .intro-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .intro-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--blue-light); color: var(--blue);
+    font-size: 12px; font-weight: 600;
+    padding: 4px 12px; border-radius: 99px;
+    margin-bottom: 16px;
+  }
+  .intro-title { font-size: 26px; font-weight: 700; color: var(--gray-900); line-height: 1.3; margin-bottom: 8px; }
+  .intro-sub { font-size: 14px; color: var(--gray-600); line-height: 1.7; margin-bottom: 20px; }
+  .intro-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 24px; }
+  .feat-item {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--gray-700);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .feat-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .start-btn {
+    display: block; width: 100%; padding: 16px;
+    background: var(--blue); color: #fff;
+    font-family: var(--font-main); font-size: 16px; font-weight: 600;
+    border: none; border-radius: var(--radius);
+    cursor: pointer; transition: background 0.15s, transform 0.1s;
+    text-align: center;
+  }
+  .start-btn:hover { background: var(--blue-mid); transform: translateY(-1px); }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 20px; }
+  .progress-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .progress-label { font-size: 13px; color: var(--gray-600); }
+  .progress-score { font-size: 13px; font-weight: 600; color: var(--blue); }
+  .progress-track { height: 5px; background: var(--gray-200); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 99px; transition: width 0.4s ease; }
+
+  /* Question Card */
+  .q-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .diff-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .diff-chip {
+    font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px;
+  }
+  .diff-basic { background: var(--green-light); color: var(--green); }
+  .diff-mid { background: var(--amber-light); color: var(--amber); }
+  .diff-high { background: var(--red-light); color: var(--red); }
+  .q-num { font-size: 12px; color: var(--gray-400); }
+
+  .scenario-box {
+    background: var(--gray-50);
+    border-left: 3px solid var(--blue-mid);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .scenario-label { font-size: 11px; font-weight: 600; color: var(--blue); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .scenario-text { font-size: 14px; color: var(--gray-700); line-height: 1.75; }
+
+  .q-text { font-size: 16px; font-weight: 600; color: var(--gray-900); line-height: 1.6; margin-bottom: 18px; }
+
+  /* Options */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    background: #fff;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 14px;
+    color: var(--gray-800);
+    line-height: 1.6;
+    display: flex; gap: 12px; align-items: flex-start;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue-mid); background: var(--blue-light); transform: translateX(2px); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct { background: var(--green-light); border-color: var(--green); }
+  .opt-btn.incorrect { background: var(--red-light); border-color: var(--red); }
+  .opt-key {
+    font-size: 11px; font-weight: 700;
+    background: var(--gray-100); color: var(--gray-600);
+    min-width: 22px; height: 22px;
+    border-radius: 5px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .opt-btn.correct .opt-key { background: var(--green); color: #fff; }
+  .opt-btn.incorrect .opt-key { background: var(--red); color: #fff; }
+
+  /* Explanation */
+  .exp-box {
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-top: 16px;
+    display: none;
+    animation: fadeIn 0.2s ease;
+  }
+  .exp-box.show { display: block; }
+  .exp-box.correct { background: var(--green-light); border: 1px solid #a8d5bc; }
+  .exp-box.incorrect { background: var(--amber-light); border: 1px solid #f5cc80; }
+  .exp-head { font-size: 14px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .exp-head.c { color: var(--green); }
+  .exp-head.w { color: var(--amber); }
+  .exp-why { font-size: 13px; color: var(--gray-800); line-height: 1.75; margin-bottom: 10px; }
+  .exp-section-title { font-size: 11px; font-weight: 700; color: var(--gray-500); letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 5px; }
+  .exp-wrong { font-size: 13px; color: var(--gray-700); line-height: 1.7; margin-bottom: 10px; }
+  .exp-tip {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 13px; color: var(--gray-800); line-height: 1.7;
+    border: 1px solid var(--gray-200);
+  }
+  .exp-tip-label { font-size: 11px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+
+  /* Nav */
+  .nav-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 20px;
+  }
+  .nav-btn {
+    background: #fff; border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius); padding: 10px 22px;
+    font-family: var(--font-main); font-size: 14px; font-weight: 500;
+    color: var(--gray-700); cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--gray-100); border-color: var(--gray-400); }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; }
+  .nav-btn.primary {
+    background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600;
+  }
+  .nav-btn.primary:hover { background: var(--blue-mid); border-color: var(--blue-mid); }
+  .answered-status { font-size: 13px; }
+  .answered-status.ok { color: var(--green); font-weight: 600; }
+  .answered-status.ng { color: var(--red); font-weight: 600; }
+
+  /* Result */
+  .result-screen { display: none; }
+  .result-screen.show { display: block; }
+  .result-card {
+    background: #fff; border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200); padding: 36px 32px;
+    box-shadow: var(--shadow); text-align: center;
+    margin-bottom: 20px;
+  }
+  .result-ring {
+    width: 110px; height: 110px; border-radius: 50%;
+    border: 4px solid var(--blue);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    background: var(--blue-light);
+  }
+  .result-num { font-size: 34px; font-weight: 700; color: var(--blue); line-height: 1; }
+  .result-denom { font-size: 13px; color: var(--gray-400); }
+  .result-title { font-size: 22px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+  .result-msg { font-size: 14px; color: var(--gray-600); line-height: 1.8; margin-bottom: 28px; }
+  .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+  .level-cell {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: var(--radius); padding: 14px 10px; text-align: center;
+  }
+  .level-cell-name { font-size: 12px; color: var(--gray-500); margin-bottom: 6px; }
+  .level-cell-val { font-size: 22px; font-weight: 700; color: var(--gray-900); }
+  .restart-btn {
+    display: inline-block; padding: 14px 36px;
+    background: var(--blue); color: #fff;
+    font-family: var(--font-main); font-size: 15px; font-weight: 600;
+    border: none; border-radius: var(--radius); cursor: pointer;
+    transition: background 0.15s;
+  }
+  .restart-btn:hover { background: var(--blue-mid); }
+
+  .footer-note {
+    text-align: center; font-size: 12px; color: var(--gray-400);
+    margin-top: 32px; line-height: 1.7;
+  }
+  .footer-note a { color: var(--blue); text-decoration: none; }
+  .footer-note a:hover { text-decoration: underline; }
+
+  @media (max-width: 540px) {
+    .container { padding: 20px 14px 48px; }
+    .q-card { padding: 20px; }
+    .intro-card { padding: 22px; }
+    .intro-title { font-size: 21px; }
+    .level-grid { grid-template-columns: repeat(3,1fr); gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="site-logo" href="https://office20.org">Office20 <span>Digital Store</span></a>
+  <span class="premium-badge">PREMIUM</span>
+</header>
+
+<div class="container">
+
+  <!-- Intro screen -->
+  <div id="intro-screen">
+    <div class="intro-card">
+      <div class="intro-tag">⭐ 有料版 Premium Edition</div>
+      <div class="intro-title">アメリカ職場文化クイズ<br>上級編 — 20問</div>
+      <div class="intro-sub">日本人が実際の職場でつまずくシナリオを完全再現。解説・文化背景・実践フレーズをすべてセットで学べる本格クイズです。</div>
+      <div class="intro-features">
+        <div class="feat-item"><span class="feat-icon">📋</span><span>20問のシナリオ形式<br>実際の職場場面を再現</span></div>
+        <div class="feat-item"><span class="feat-icon">📊</span><span>3段階の難易度<br>基礎・中級・上級</span></div>
+        <div class="feat-item"><span class="feat-icon">💡</span><span>詳細解説付き<br>文化背景＋実践フレーズ</span></div>
+        <div class="feat-item"><span class="feat-icon">📱</span><span>スマホ・PC対応<br>繰り返し使えます</span></div>
+      </div>
+      <button class="start-btn" onclick="startQuiz()">クイズを始める →</button>
+    </div>
+    <div class="footer-note">
+      © Office20 — このコンテンツはご購入者個人のみご利用いただけます。<br>
+      無断転載・再配布を禁じます。<a href="https://office20.org">office20.org</a>
+    </div>
+  </div>
+
+  <!-- Quiz screen -->
+  <div id="quiz-screen" style="display:none;">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-label" id="prog-label">問題 1 / 20</span>
+        <span class="progress-score" id="prog-score">正解 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:5%"></div></div>
+    </div>
+    <div id="q-area"></div>
+    <div class="nav-bar">
+      <button class="nav-btn" id="btn-prev" onclick="go(-1)" disabled>← 前へ</button>
+      <span class="answered-status" id="ans-status"></span>
+      <button class="nav-btn primary" id="btn-next" onclick="goNext()">次へ →</button>
+    </div>
+  </div>
+
+  <!-- Result screen -->
+  <div id="result-screen" class="result-screen">
+    <div class="result-card">
+      <div class="result-ring">
+        <div class="result-num" id="r-score">0</div>
+        <div class="result-denom">/ 20</div>
+      </div>
+      <div class="result-title" id="r-title">結果</div>
+      <div class="result-msg" id="r-msg"></div>
+      <div class="level-grid">
+        <div class="level-cell"><div class="level-cell-name">基礎 Q1–7</div><div class="level-cell-val" id="r-basic">—</div></div>
+        <div class="level-cell"><div class="level-cell-name">中級 Q8–14</div><div class="level-cell-val" id="r-mid">—</div></div>
+        <div class="level-cell"><div class="level-cell-name">上級 Q15–20</div><div class="level-cell-val" id="r-adv">—</div></div>
+      </div>
+      <button class="restart-btn" onclick="restartQuiz()">もう一度挑戦する</button>
+    </div>
+    <div class="footer-note">
+      © Office20 — このコンテンツはご購入者個人のみご利用いただけます。無断転載・再配布を禁じます。<br>
+      <a href="https://office20.org">office20.org</a> | <a href="mailto:support@office20.org">support@office20.org</a>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+const Q = [
+  {
+    diff:"basic",
+    scene:"あなたはアメリカのチームに異動して初週。上司のSarahから「How are you?」と声をかけられました。",
+    q:"最も適切な返し方はどれですか？",
+    opts:["I'm fine, thank you. And you?（元気です、ありがとう。あなたは？）","Actually, I'm a bit tired from the move...（実は引っ越しで少し疲れていて…）","Great! Really excited to be here.（最高です！ここに来られてとても楽しみにしています。）","Not bad.（悪くないです。）"],
+    ans:2,
+    why:"アメリカの職場で「How are you?」は挨拶の儀礼句です。正直に疲れを話す必要はなく、エネルギッシュで前向きな返答が最適です。",
+    wrong:"選択肢Aは間違いではありませんが、やや教科書的で距離感があります。Bは過剰な自己開示で職場挨拶には不適切です。",
+    tip:"「Great!」「Doing well!」など明るいトーンで返すのがアメリカ職場の標準。日本語の「まあまあです」に相当する正直な返答はマイナスイメージになることも。"
+  },
+  {
+    diff:"basic",
+    scene:"会議中、上司のJohnが「Does anyone have any questions?」と聞きました。あなたは内容が理解できていない部分があります。",
+    q:"日本的な感覚で「場の空気を読んで」黙っているとどうなりますか？",
+    opts:["上司が察して後でフォローしてくれる","理解できていないままプロジェクトが進み、後で問題になりやすい","同僚が代わりに質問してくれる","特に問題にならない。メールで後から確認すればよい"],
+    ans:1,
+    why:"アメリカの職場では「質問しないこと＝理解している」と見なされます。上司が察する文化ではなく、自己責任で情報を取りに行く文化です。",
+    wrong:"後からメール確認も可能ですが、会議での質問機会を逃すことで「積極性がない」という評価につながるリスクがあります。",
+    tip:"アメリカでは質問すること自体が積極的な姿勢の証明。どんな初歩的な質問でもポジティブに受け取られます。"
+  },
+  {
+    diff:"basic",
+    scene:"同僚のMikeから「Let's grab lunch sometime!」と言われました。",
+    q:"これはどういう意味として受け取るべきですか？",
+    opts:["具体的なランチの誘い。すぐに日程を決めるべき","社交辞令に近い表現。具体的な約束ではないことが多い","チームランチの提案なので、上司に報告する","プロジェクトを一緒にやりたいというサイン"],
+    ans:1,
+    why:"「Let's do it sometime」などは友好的な挨拶として使われることが多く、必ずしも具体的な約束ではありません。",
+    wrong:"日本語の「今度一緒に飲みましょう」と同様の用法です。ただし相手が本気なら数日以内に具体的な日時を提案してきます。",
+    tip:"相手が本気かどうかは「具体的な日時を提案してくるか」で判断。あなたから「How about this Friday?」と返すのは全く問題ありません。"
+  },
+  {
+    diff:"basic",
+    scene:"プレゼン後、上司のLisaから「Good job on the presentation!」と褒められました。",
+    q:"最も適切な返答はどれですか？",
+    opts:["「いえ、まだまだです。もっと改善が必要です。」","「ありがとうございます。チームみんなのおかげです。」","「ありがとうございます！準備に力を入れたので嬉しいです。」","「そんな、大したことないです。」"],
+    ans:2,
+    why:"アメリカでは褒め言葉を素直に「Thank you」で受け取り、自分の努力を肯定するのが自然です。過度な謙遜は自信のなさに映ります。",
+    wrong:"「チームのおかげ」も悪くありませんが、自分の貢献を完全に消すと「自分の仕事に責任感がない」と誤解されることも。",
+    tip:"褒め言葉への返答公式：「Thank you, I appreciate that!」+ 自分の取り組みを1文添える。謙遜しすぎは逆効果です。"
+  },
+  {
+    diff:"basic",
+    scene:"アメリカ人の同僚と1対1のミーティング（1on1）が設定されました。",
+    q:"アメリカの職場での1on1の一般的な目的として最も正確なものはどれですか？",
+    opts:["上司が部下の進捗を確認・管理するための場","部下が課題・フィードバック・キャリアについて上司に話す、部下主導の対話の場","人事評価の準備をする場","チームの情報共有をする場"],
+    ans:1,
+    why:"アメリカの1on1は「部下のための時間」という文化が根強く、部下がアジェンダを準備して主導するのが一般的です。",
+    wrong:"日本的な「上司が確認する場」として受け身でいると「考えていない」と思われ、キャリア相談の機会を逃します。",
+    tip:"毎回3〜5個のアジェンダを事前準備して持ち込むことが期待されます。「I'd like to discuss...」で始めましょう。"
+  },
+  {
+    diff:"basic",
+    scene:"チームのSlackチャンネルで、同僚のCarlosがプロジェクトのアイデアを投稿しました。あなたは別の意見を持っています。",
+    q:"最も職場文化に合った対応はどれですか？",
+    opts:["直接Slackで「I think there might be a better approach...」と返信する","上司に個別に自分の意見を伝え、上司を通してCarlosに伝えてもらう","会議まで意見を言わずに待つ","角が立つので何も言わない"],
+    ans:0,
+    why:"アメリカの職場ではオープンなディスカッションが推奨され、公開チャンネルで丁寧に反論することは「貢献」と見なされます。",
+    wrong:"上司経由で意見を伝えるのは政治的に動いているように見えます。黙っていると「同意した」と解釈されます。",
+    tip:"「Great idea! I wonder if we could also consider... What do you think?」のように相手のアイデアを肯定しつつ別案を提示するのが効果的です。"
+  },
+  {
+    diff:"basic",
+    scene:"金曜日の午後5時、上司から「Do you have any plans this weekend?」と聞かれました。",
+    q:"この質問の意図と最適な返し方はどれですか？",
+    opts:["残業を頼む前置きなので「No plans」と答えてスタンバイする","小談話（スモールトーク）。「Yes, going hiking!」のように簡単に共有し、相手にも聞き返す","プライベートは話さないのが原則なので「Not sure yet」と答える","詳しく週末の予定を説明する"],
+    ans:1,
+    why:"アメリカの職場ではスモールトーク（small talk）が関係構築の重要な手段。週末の予定など軽い話題を短く共有し、相手にも聞き返すのがマナーです。",
+    wrong:"プライベート完全非公開は「距離を置いている」サインになることも。一言シェアするのが自然なコミュニケーションです。",
+    tip:"「Yes! Planning to check out [場所]. How about you?」のテンプレートを持っておくとスモールトークがスムーズになります。"
+  },
+  {
+    diff:"mid",
+    scene:"重要なプレゼンの準備中、同僚のAmyが資料の一部に重大なミスを見つけてくれました。",
+    q:"アメリカの職場文化に最も合った対応は？",
+    opts:["「ありがとう」と言いつつ、次回から彼女にチェックを依頼しないようにする","「Thanks for catching that!」と明るく感謝し、何かの機会に恩返しをする","長文のお詫びメールを送り、ミスの経緯を詳しく説明する","「なぜ早く言わなかったのか」と指摘する"],
+    ans:1,
+    why:"アメリカでは「ミスを見つけて教える＝チームへの貢献」と見なされます。素直な感謝とポジティブな反応が心理的安全性を作ります。",
+    wrong:"長文謝罪は逆に相手を気まずくさせます。「Thanks for having my back!」という感謝の言葉の方が関係を強化します。",
+    tip:"「Thanks for the catch — I'll fix it right away」と即対応することがプロフェッショナリズムの表れです。"
+  },
+  {
+    diff:"mid",
+    scene:"会議で上司のDavidが出した案に対し、あなたはデータ上明確に問題があると判断しています。会議には他の5人の同僚もいます。",
+    q:"最も適切な対応はどれですか？",
+    opts:["会議中は何も言わず、後で1対1で伝える","「With all due respect, the data suggests a different direction...」と会議中に丁寧に反論する","上司の案に同意し、後でプロジェクトが失敗したときに指摘する","他の同僚に同意を求めてから反論する"],
+    ans:1,
+    why:"アメリカのビジネス文化では「データに基づいた反論を会議中に行うこと」は推奨される行動です。上司であっても論理的な反論を歓迎する文化が多くの職場にあります。",
+    wrong:"黙って後で指摘するのは「自信がない」または「政治的に動いた」と見なされることも。会議での発言が最も影響力を持ちます。",
+    tip:"「I want to make sure we're considering all the data. Could we take a moment to look at this?」というフレームが効果的です。"
+  },
+  {
+    diff:"mid",
+    scene:"新しいプロジェクトをアサインされました。期限は6週間後ですが、1週間目に既に重大な障害が発生していることがわかりました。",
+    q:"最も適切なタイミングと方法はどれですか？",
+    opts:["まず自分で解決を試みて、解決できなければ報告する（2〜3週間後でも可）","上司に即日または翌日に状況を報告し、解決のためのサポートを依頼する","期限直前まで頑張って、ダメなら謝罪する","障害の詳細をまとめた長い報告書を1週間かけて準備してから提出する"],
+    ans:1,
+    why:"アメリカの職場では「早期エスカレーション（問題の早期上申）」が非常に重要視されます。障害を早く報告するほど解決の選択肢が増えます。",
+    wrong:"「自分で解決してから」という考え方は、結果的に納期を守れない最悪の結果を生みます。上司は問題を知った上で判断したいのです。",
+    tip:"「I've hit a blocker that could impact the timeline. Can we talk for 15 minutes?」という形で報告するのが理想的です。"
+  },
+  {
+    diff:"mid",
+    scene:"同僚のJenniferが社内でパフォーマンスに問題を抱えており、あなたの上司があなたに「どう思う？」と非公式に意見を聞いてきました。",
+    q:"最も適切な返答はどれですか？",
+    opts:["Jenniferの問題点を具体的に詳しく説明する","「She's been struggling but I'm sure she'll be fine.」と曖昧にフォローする","「I can share what I've directly observed, but I'd rather not speculate about her overall performance.」と範囲を限定して答える","「I don't know anything about it.」と関与を避ける"],
+    ans:2,
+    why:"人事評価の非公式なコメントは後で誤用されたり関係を損なうリスクがあります。自分が直接観察した事実に限定し、評価全体には踏み込まないのが誠実かつ安全です。",
+    wrong:"詳細に話しすぎるとゴシップや人事問題に巻き込まれるリスクがあります。完全に関与を避けるのも「何か隠している」と見られる場合があります。",
+    tip:"求められた場合は「facts only（事実のみ）」を原則にすることがプロフェッショナルとして重要です。"
+  },
+  {
+    diff:"mid",
+    scene:"リモートチームで働いています。重要な意思決定メールが送られてきましたが、内容に疑問があります。メールで返信するか、Zoomを設定するか迷っています。",
+    q:"どちらが適切ですか？",
+    opts:["複雑な問題は常にメールで記録を残す","内容が簡単なら非同期（メール）、議論が必要なら同期（Zoom）を使い分ける","常にZoomで話し合う方が誤解がない","Slackで非公式に聞いてからメールにまとめる"],
+    ans:1,
+    why:"リモートワーク文化の成熟したチームでは「コミュニケーションの適切なチャネル選択」が生産性の鍵です。シンプルな確認はメール/Slack、複雑な議論はZoomが基本です。",
+    wrong:"全てZoomにするとカレンダーが埋まりすぎて非効率。全てメールにすると複雑な問題での誤解が増えます。",
+    tip:"「Is this something we can resolve asynchronously, or do we need a quick sync?」と聞くだけで効率性と配慮を両立できます。"
+  },
+  {
+    diff:"mid",
+    scene:"あなたは自分の担当プロジェクトで大きな成果を出しました。年次レビュー（業績評価）の面談が来週に迫っています。",
+    q:"アメリカの職場文化において最も適切な準備はどれですか？",
+    opts:["上司が評価してくれるので、特別な準備は必要ない","自分の成果・数字・チームへの貢献を具体的にまとめたドキュメントを準備する","感謝の気持ちを伝えるだけでよい","昇給の希望額だけを伝える"],
+    ans:1,
+    why:"アメリカの職場では「自己アドボカシー（self-advocacy：自分の利益を自分で主張すること）」が重要です。成果を自分で言語化し、上司に見えやすくすることが昇給・昇進の鍵です。",
+    wrong:"上司があなたの全成果を把握しているとは限りません。「黙って働いて評価される」という文化は薄く、見える化・言語化が必要です。",
+    tip:"「Brag document（自己PR記録）」を日常的につけ、年次レビュー前に整理するのがシリコンバレーなどでの一般的なプラクティスです。"
+  },
+  {
+    diff:"mid",
+    scene:"アメリカ人の上司から「Take ownership of this project.」と言われました。",
+    q:"「Ownership（オーナーシップ）」が求めていることとして最も正確なのはどれですか？",
+    opts:["法的な責任を負うこと","プロジェクトを自分の裁量で判断・推進し、成功にも失敗にも責任を持つこと","毎日進捗を上司に報告すること","チームのリーダーになること"],
+    ans:1,
+    why:"「Ownership」はアメリカのビジネス文化の核心概念の一つ。指示を待つのではなく、自ら判断・行動し、結果に責任を持つことを意味します。",
+    wrong:"毎日の進捗報告はmicro-managementに近く、Ownershipとは逆の行動です。Ownershipとは「上司に言われなくても動く」ことです。",
+    tip:"Ownershipを発揮する具体的行動：障害を自分で対処する、関係者を自分でアサインする、問題が起きたら解決策を提案する。"
+  },
+  {
+    diff:"high",
+    scene:"黒人の同僚のMarcusが会議でアイデアを出したとき、数人がそのアイデアを流してしまいました。数分後、白人の上司が同じアイデアを言い直したところ、全員が賞賛しました。",
+    q:"あなたがとるべき最も適切な行動はどれですか？",
+    opts:["上司が言ったのだから、上司のアイデアとして受け取る","会議中に「Actually, Marcus suggested that a few minutes ago. Great minds think alike!」と発言し、功績をMarcusに戻す","会議後にMarcusに個人的に謝る","あとでSlackでMarcusをメンションして感謝を示す"],
+    ans:1,
+    why:"これはマイクロアグレッション（microaggression：無意識の偏見による小さな差別）の典型的なパターンです。その場で功績を正しく帰属させることが、真のインクルージョンへの行動です。",
+    wrong:"後から個人的に謝るのも大切ですが、会議という公の場で正すことがより重要です。Slackだけでは問題の根本を変えられません。",
+    tip:"DEI（Diversity, Equity & Inclusion）の観点から、このような場面での「bystander intervention（傍観者介入）」が現代のアメリカ職場では重要な行動規範とされています。"
+  },
+  {
+    diff:"high",
+    scene:"あなたは日系人で、アクセントがある英語を話します。プレゼン後、上司のChrisが「Your English is so good for someone from Japan!」と言いました。",
+    q:"この発言の問題点と、あなたが取れる選択肢として最も正確なのはどれですか？",
+    opts:["褒め言葉なので素直に「Thank you!」と受け取る","これはModel Minority Mythに基づく典型的なマイクロアグレッションであり、「Thanks, though I'm not sure what being from Japan has to do with it.」と穏やかに指摘する選択肢がある","HRに正式に報告すべき深刻な差別発言である","相手は悪意がないので完全に無視してよい"],
+    ans:1,
+    why:"「〜なのに英語が上手い」という表現はModel Minority Myth（モデルマイノリティ神話）に基づく無意識のバイアスです。善意であっても相手の能力を国籍・人種で測っています。",
+    wrong:"HR報告が必要なレベルとは言えませんが、黙認し続けると職場文化の問題が放置されます。穏やかに指摘することが相手にとっての学びにもなります。",
+    tip:"現代のアメリカ職場では「マイクロアグレッションを見落とさない」という意識が高まっています。自分が受けた場合の対応法を準備しておくことで心理的安全を守れます。"
+  },
+  {
+    diff:"high",
+    scene:"あなたのチームでは心理的安全性（Psychological Safety）を高めることが課題です。あなたはリードエンジニアとして会議を主催します。",
+    q:"心理的安全性を高める会議運営として最も効果的な行動はどれですか？",
+    opts:["全員に毎回必ず発言するよう求める","「I might be wrong, but...」「What am I missing?」など自分から不確実性を示し、全員の意見を引き出す","発言しやすいよう、批判は会議後に個別に伝える","シニアメンバーに先に意見を言ってもらい、場を整える"],
+    ans:1,
+    why:"Amy Edmondsonの研究によると、リーダーが自ら「知らない・間違えるかもしれない」という姿勢を示すことが心理的安全性を最も効果的に高めます。",
+    wrong:"全員に強制的に発言させるのはプレッシャーになります。シニアが先に話すと、それに同調するバイアスが生まれます。",
+    tip:"「I don't have all the answers here, and I genuinely need your perspectives.」という言葉がランク関係なく発言しやすい雰囲気を作る最も強力なシグナルです。"
+  },
+  {
+    diff:"high",
+    scene:"あなたはチームリーダーです。メンバーの一人、Rachelから「もっと裁量をください」と言われました。一方でRachelはまだ経験が浅く、大きなミスも過去にあります。",
+    q:"アメリカのマネジメント文化に沿った最も適切な対応はどれですか？",
+    opts:["「まだ早い。経験を積んでから」と断る","段階的に自律性を与え、最初は小さな裁量範囲から始め、成功体験を積ませる","全ての裁量を即座に与えてみる","「会社のルールがある」と説明して断る"],
+    ans:1,
+    why:"アメリカのマネジメントではStretch Assignment（成長のための挑戦的タスク）とScaffolding（段階的サポート）を組み合わせて自律性を育てるアプローチが主流です。",
+    wrong:"「まだ早い」は成長の機会を奪います。全権委任は失敗リスクが高い。段階的に増やすことで信頼関係と能力を同時に築けます。",
+    tip:"「Let's start with you leading [specific task] independently. We'll debrief after and see how to expand your ownership from there.」が理想的な伝え方です。"
+  },
+  {
+    diff:"high",
+    scene:"四半期レビューで、あなたのチームがKPIを達成しなかった原因を役員に説明することになりました。外的要因（市場変化）と内的要因（チームの実行不足）の両方がありました。",
+    q:"最も信頼を得られる報告スタイルはどれですか？",
+    opts:["外的要因を主因として説明し、チームの責任を最小化する","外的要因と内的要因の両方を認め、自分たちが改善できることに焦点を当てた再発防止策を提示する","内的要因のみを認め、全責任を引き受ける","詳細な分析よりも謝罪を前面に出す"],
+    ans:1,
+    why:"アメリカのビジネスリーダーシップ文化では「Radical Candor（急進的な正直さ）」と「Accountability（説明責任）」が最も評価されます。外的要因だけに責任を帰するのは信頼を失います。",
+    wrong:"全責任引き受けも過剰。外的文脈なしに自己批判しすぎると「状況判断力がない」と見られます。バランスと「次の行動」が鍵です。",
+    tip:"報告の構成：①現状の正直な認識（外的・内的両要因）、②学んだこと、③具体的な改善アクション。この3ステップで信頼性が最大化されます。"
+  },
+  {
+    diff:"high",
+    scene:"あなたは日本本社とアメリカ支社の橋渡し役です。日本の上司が「アメリカチームに〇〇を検討してほしい」と言いました。アメリカ側のDavidは直接指示を嫌い、自律的に動くことを好みます。",
+    q:"最も効果的な伝え方はどれですか？",
+    opts:["「Japan HQ wants you to do X.」と直接伝える","「Japan HQ wants you to consider X.」と柔らかく伝え、Davidの意見も聞く","「We've been thinking about X. What's your take on this approach for the US market?」と共同で考える形で提示する","Davidをメールにccしてそのまま日本語の指示を転送する"],
+    ans:2,
+    why:"自律性を重視するアメリカの専門職文化では、「上から言われた」という伝え方は最もエンゲージメントを下げます。共同の問題提起として提示することで主体的な参加を引き出せます。",
+    wrong:"日本型のトップダウン指示をそのまま伝えると、Davidは「なぜ自分が決定に関与できないのか」と感じ、モチベーションと信頼が低下します。",
+    tip:"日米橋渡し役の最大のスキルは「文化翻訳」。指示の内容ではなく、文化的に受け取りやすい形に変換して伝えることが価値です。これはHigh-Context（日本）とLow-Context（アメリカ）文化の違いの核心です。"
+  }
+];
+
+let cur = 0, score = 0;
+const answered = new Array(Q.length).fill(null);
+
+function startQuiz() {
+  document.getElementById('intro-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+  renderQ(0);
+}
+
+function renderQ(i) {
+  cur = i;
+  const q = Q[i];
+  const diffLabel = {basic:'基礎',mid:'中級',high:'上級'};
+  const diffCls = {basic:'diff-basic',mid:'diff-mid',high:'diff-high'};
+  document.getElementById('q-area').innerHTML = `
+    <div class="q-card">
+      <div class="diff-row">
+        <span class="diff-chip ${diffCls[q.diff]}">${diffLabel[q.diff]}</span>
+        <span class="q-num">Q${i+1} / ${Q.length}</span>
+      </div>
+      <div class="scenario-box">
+        <div class="scenario-label">シナリオ</div>
+        <div class="scenario-text">${q.scene}</div>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o,j)=>`
+          <button class="opt-btn" id="opt${j}" onclick="pick(${j})">
+            <span class="opt-key">${String.fromCharCode(65+j)}</span>
+            <span>${o}</span>
+          </button>`).join('')}
+      </div>
+      <div class="exp-box" id="exp-box"></div>
+    </div>`;
+  if(answered[i] !== null) restoreQ(i);
+  updateNav();
+  updateProgress();
+}
+
+function pick(j) {
+  if(answered[cur] !== null) return;
+  answered[cur] = j;
+  const q = Q[cur];
+  const isOk = j === q.ans;
+  if(isOk) score++;
+  Q.forEach((_,k) => {});
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach((b,k) => {
+    b.disabled = true;
+    if(k === q.ans) b.classList.add('correct');
+    else if(k === j && !isOk) b.classList.add('incorrect');
+  });
+  const box = document.getElementById('exp-box');
+  box.className = `exp-box show ${isOk?'correct':'incorrect'}`;
+  box.innerHTML = `
+    <div class="exp-head ${isOk?'c':'w'}">${isOk ? '✓ 正解！' : '✗ 不正解'}</div>
+    <div class="exp-why">${q.why}</div>
+    ${q.wrong ? `<div class="exp-section-title" style="margin-bottom:4px">他の選択肢について</div><div class="exp-wrong">${q.wrong}</div>` : ''}
+    <div class="exp-tip-label">💡 実践のヒント</div>
+    <div class="exp-tip">${q.tip}</div>`;
+  updateNav();
+  updateProgress();
+}
+
+function restoreQ(i) {
+  const q = Q[i];
+  const j = answered[i];
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach((b,k) => {
+    b.disabled = true;
+    if(k === q.ans) b.classList.add('correct');
+    else if(k === j && j !== q.ans) b.classList.add('incorrect');
+  });
+  const isOk = j === q.ans;
+  const box = document.getElementById('exp-box');
+  box.className = `exp-box show ${isOk?'correct':'incorrect'}`;
+  box.innerHTML = `
+    <div class="exp-head ${isOk?'c':'w'}">${isOk ? '✓ 正解！' : '✗ 不正解'}</div>
+    <div class="exp-why">${q.why}</div>
+    ${q.wrong ? `<div class="exp-section-title" style="margin-bottom:4px">他の選択肢について</div><div class="exp-wrong">${q.wrong}</div>` : ''}
+    <div class="exp-tip-label">💡 実践のヒント</div>
+    <div class="exp-tip">${q.tip}</div>`;
+}
+
+function updateNav() {
+  document.getElementById('btn-prev').disabled = cur === 0;
+  const isLast = cur === Q.length - 1;
+  const btn = document.getElementById('btn-next');
+  btn.textContent = isLast ? '結果を見る →' : '次へ →';
+  const st = document.getElementById('ans-status');
+  if(answered[cur] !== null) {
+    const ok = answered[cur] === Q[cur].ans;
+    st.className = `answered-status ${ok?'ok':'ng'}`;
+    st.textContent = ok ? '✓ 正解' : '✗ 不正解';
+  } else {
+    st.className = 'answered-status';
+    st.textContent = '';
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((cur + 1) / Q.length * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = `問題 ${cur+1} / ${Q.length}`;
+  document.getElementById('prog-score').textContent = `正解 ${score}`;
+}
+
+function go(d) {
+  const next = cur + d;
+  if(next < 0 || next >= Q.length) return;
+  renderQ(next);
+}
+
+function goNext() {
+  if(cur === Q.length - 1) { showResult(); return; }
+  go(1);
+}
+
+function showResult() {
+  document.getElementById('quiz-screen').style.display = 'none';
+  const rs = document.getElementById('result-screen');
+  rs.classList.add('show');
+  document.getElementById('r-score').textContent = score;
+  const pct = Math.round(score / Q.length * 100);
+  let title, msg;
+  if(pct >= 85) { title = '優秀！アメリカ職場のエキスパート'; msg = 'アメリカのビジネス文化への深い理解があります。グローバルチームで即戦力として活躍できるレベルです。'; }
+  else if(pct >= 65) { title = '良好！実践力のある理解'; msg = '基礎から中級まで確実に身についています。上級シナリオをさらに練習することで完成度が上がります。'; }
+  else if(pct >= 45) { title = '発展途上：重要な課題あり'; msg = '職場でのコミュニケーション文化の差異に注意が必要です。解説を中心に振り返りましょう。'; }
+  else { title = '要強化：文化ギャップが大きい'; msg = 'アメリカの職場文化と日本の職場文化の違いを体系的に学ぶことをお勧めします。各問題の解説を丁寧に読み返しましょう。'; }
+  document.getElementById('r-title').textContent = title;
+  document.getElementById('r-msg').textContent = msg;
+  const b = answered.slice(0,7).filter((a,i)=>a===Q[i].ans).length;
+  const m = answered.slice(7,14).filter((a,i)=>a===Q[i+7].ans).length;
+  const h = answered.slice(14,20).filter((a,i)=>a===Q[i+14].ans).length;
+  document.getElementById('r-basic').textContent = `${b}/7`;
+  document.getElementById('r-mid').textContent = `${m}/7`;
+  document.getElementById('r-adv').textContent = `${h}/6`;
+}
+
+function restartQuiz() {
+  for(let i=0;i<answered.length;i++) answered[i]=null;
+  score = 0; cur = 0;
+  document.getElementById('result-screen').classList.remove('show');
+  document.getElementById('quiz-screen').style.display = 'block';
+  renderQ(0);
+}
+</script>
+</body>
+</html>
